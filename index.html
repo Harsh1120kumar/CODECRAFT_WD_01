@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Navigation Menu</title>
+    <!-- Use Tailwind CSS for easy and responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            /* Use a simple font and a dark background for contrast */
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #1f2937;
+            /* Give the body a lot of height to enable scrolling */
+            min-height: 200vh;
+        }
+
+        /* Custom CSS for the fixed navigation bar */
+        .navbar {
+            /* Fixed position at the top of the viewport */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out, color 0.3s ease-in-out;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <!--
+        The main navigation bar.
+        The classes 'bg-slate-800' and 'shadow-md' will be added and removed by JavaScript
+        to create the interactive scroll effect. The text color will also change for better contrast.
+    -->
+    <nav id="main-nav" class="navbar bg-transparent text-gray-800 py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold">Your Logo</a>
+            <ul class="flex space-x-6">
+                <li><a href="#home" class="hover:text-gray-500 transition-colors duration-300">Home</a></li>
+                <li><a href="#about" class="hover:text-gray-500 transition-colors duration-300">About</a></li>
+                <li><a href="#services" class="hover:text-gray-500 transition-colors duration-300">Services</a></li>
+                <li><a href="#contact" class="hover:text-gray-500 transition-colors duration-300">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main content area to demonstrate scrolling -->
+    <main class="pt-24 container mx-auto px-4">
+        <h1 class="text-4xl font-bold text-center mb-8">Scroll Down to See the Navbar Change!</h1>
+        <p class="text-lg leading-relaxed mb-6">
+            This is a placeholder for your page content. Notice how the navigation bar
+            at the top of the screen is fixed in place. As you scroll down,
+            the JavaScript will detect the scroll position and apply a new style to the
+            navbar, changing its background color and adding a shadow.
+        </p>
+        <p class="text-lg leading-relaxed mb-6">
+            The hover effect on the menu items is handled entirely by Tailwind's
+            `hover:text-gray-300` class, which changes the text color smoothly
+            when you move your mouse over a link.
+        </p>
+        <!-- A large block of content to force scrolling -->
+        <div class="bg-white rounded-xl shadow-lg p-8 mt-12 mb-12 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl">
+            <h2 class="text-3xl font-semibold mb-4">Our Mission</h2>
+            <p>
+                At our core, we're dedicated to empowering individuals and businesses through innovative technology and a commitment to excellence. We believe that the right tools and a clear vision can turn ideas into reality. Our mission is to provide you with the solutions you need to thrive in a rapidly changing world, all while maintaining a user-first approach. We're not just building products; we're building a foundation for your success.
+            </p>
+        </div>
+        <div class="bg-white rounded-xl shadow-lg p-8 mb-12 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl">
+            <h2 class="text-3xl font-semibold mb-4">Why Choose Us?</h2>
+            <p>
+                Choosing a partner for your digital journey is a big decision. We stand out with a blend of expertise, passion, and reliability. Our team of professionals is constantly learning and adapting to the latest trends to ensure you're always one step ahead. We offer personalized service and transparent communication, so you're always in the loop. With us, you're not just a client; you're part of our journey.
+            </p>
+        </div>
+        <div class="bg-white rounded-xl shadow-lg p-8 mb-12 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl">
+            <h2 class="text-3xl font-semibold mb-4">Our Services</h2>
+            <p>
+                We offer a comprehensive suite of services designed to meet your specific needs. From web development and custom software solutions to digital marketing strategies and cloud-based infrastructure, we have the tools and talent to help you achieve your goals. Our process is collaborative and data-driven, ensuring that every project we undertake delivers measurable results and a tangible return on investment.
+            </p>
+        </div>
+    </main>
+
+    <script>
+        // Get the navigation bar element
+        const navbar = document.getElementById('main-nav');
+        // Define the scroll threshold (in pixels) for the color change
+        const scrollThreshold = 50;
+
+        // Add a scroll event listener to the window
+        window.addEventListener('scroll', () => {
+            // Check if the vertical scroll position is greater than the threshold
+            if (window.scrollY > scrollThreshold) {
+                // If it is, add the styling classes to make the navbar look solid
+                navbar.classList.add('bg-slate-800', 'shadow-md', 'text-white');
+                navbar.classList.remove('bg-transparent', 'text-gray-800');
+            } else {
+                // If not, remove the classes to revert to the transparent style
+                navbar.classList.remove('bg-slate-800', 'shadow-md', 'text-white');
+                navbar.classList.add('bg-transparent', 'text-gray-800');
+            }
+        });
+    </script>
+</body>
+</html>
